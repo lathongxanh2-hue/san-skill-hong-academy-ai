@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang quản trị — Sàn Skill HỒNG ACADEMY AI</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--wine:#7a1e2c;--wine2:#9b2a3a;--gold:#c9a227;--gold2:#e8c766;--cream:#fdf6ec;--cream2:#f7ead2;--ink:#3a2320;--muted:#7a5c55;--coral:#e8533f;--line:#ecd9b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:18px 0 6px}
+header h1{font-family:Georgia,serif;color:var(--wine);font-size:26px;line-height:1.2}
+header p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.card h2{font-family:Georgia,serif;color:var(--wine);margin-bottom:4px;font-size:20px}
+.card .hint{color:var(--muted);font-size:14px;margin-bottom:10px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+input[type=password],input[type=text]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fffdf8}
+input:focus{outline:2px solid var(--gold)}
+.btn{display:inline-block;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--wine)}
+.btn.green{background:#1a7a3a}
+.btn.red{background:#b3261e}
+.btn.ghost{background:#fff;color:var(--wine);border:2px solid var(--wine)}
+.btn.small{padding:8px 16px;font-size:14.5px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14.5px}
+.msg.show{display:block}
+.msg.err{background:#fdecea;color:#7a1e2c}
+.msg.ok{background:#e8f5e9;color:#1a5c2e}
+.msg.info{background:var(--cream2);color:var(--ink)}
+.person{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fffdf8}
+.person b{font-size:16px}
+.person .meta{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.person .meta span{display:block}
+.empty{color:var(--muted);font-size:14.5px;padding:8px 0}
+.count{background:var(--wine);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;vertical-align:middle;margin-left:6px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .st{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
+footer a{color:var(--wine)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Trang quản trị<br>Sàn Skill HỒNG ACADEMY AI</h1>
+    <p>Chỉ Hồng mở được trang này. Hồng không cần ngồi canh trang này — khi khách bấm “Tôi đã mời cà phê”, tin nhắn kèm nút Duyệt chạy về Telegram của Hồng trước, trang này là chỗ duyệt dự phòng.</p>
+  </header>
+
+  <!-- Bước 1: nhập mã quản trị -->
+  <div class="card" id="gateCard">
+    <h2>1. Nhập mã quản trị</h2>
+    <p class="hint">Mã này do Hồng tự đặt trong biến môi trường <b>ADMIN_CODE</b> trên Vercel (xem mục “Trang quản trị cho Hồng” trong file hướng dẫn deploy). Mã chỉ lưu trên máy của Hồng trong phiên này, không lưu vào trang.</p>
+    <label for="code">Mã quản trị</label>
+    <input type="password" id="code" placeholder="Nhập mã quản trị…" autocomplete="off">
+    <div class="btnrow">
+      <button class="btn" id="openBtn" type="button">Mở trang quản trị</button>
+    </div>
+    <div class="msg err" id="gateMsg"></div>
+  </div>
+
+  <!-- Bước 2: danh sách -->
+  <div id="adminMain" style="display:none">
+    <div class="topbar">
+      <span class="st" id="updatedAt">Chưa tải dữ liệu.</span>
+      <button class="btn ghost small" id="refreshBtn" type="button">↻ Tải lại danh sách</button>
+    </div>
+    <div class="msg err" id="listMsg"></div>
+    <div class="msg ok" id="doneMsg"></div>
+
+    <div class="card">
+      <h2>Đang chờ duyệt <span class="count" id="pendingCount">0</span></h2>
+      <p class="hint">Khách đã bấm “Tôi đã mời cà phê” và đang chờ Hồng duyệt. Kiểm tra bill trên Zalo rồi bấm Duyệt — Gmail của khách tự mở 50 skill ngay, Hồng không cần gửi file tay.</p>
+      <div id="pendingList"><p class="empty">Đang tải…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Đã duyệt <span class="count" id="approvedCount">0</span></h2>
+      <p class="hint">Khách trong danh sách này đã mở trọn bộ 50 skill, vào lại đúng Gmail là thấy.</p>
+      <div id="approvedList"><p class="empty">Đang tải…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Đã từ chối <span class="count" id="rejectedCount">0</span></h2>
+      <div id="rejectedList"><p class="empty">Chưa có ai bị từ chối.</p></div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn ghost" id="lockBtn" type="button">Khóa trang quản trị</button>
+      <a class="btn gold" href="/">← Về trang Sàn Skill</a>
+    </div>
+  </div>
+
+  <footer>
+    Sàn Skill HỒNG ACADEMY AI · Hỗ trợ khách qua Zalo <b>0396989814</b><br>
+    Trang này không hiện trên trang bán — chỉ ai biết link <b>/hong-duyet</b> và mã quản trị mới mở được.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var code = sessionStorage.getItem('san50-admin-code') || '';
+  var timer = null;
+  var gateCard = document.getElementById('gateCard');
+  var adminMain = document.getElementById('adminMain');
+  var codeInput = document.getElementById('code');
+  var gateMsg = document.getElementById('gateMsg');
+  var listMsg = document.getElementById('listMsg');
+  var doneMsg = document.getElementById('doneMsg');
+  var updatedAt = document.getElementById('updatedAt');
+
+  function fmtTime(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+    } catch (e) { return iso; }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function show(el, text) { el.textContent = text; el.classList.add('show'); }
+  function hide(el) { el.textContent = ''; el.classList.remove('show'); }
+
+  function personHtml(u, showActions) {
+    var when = u.status === 'approved' ? (u.approvedAt || u.updatedAt) : u.createdAt;
+    var html = '<div class="person"><b>' + esc(u.name) + '</b>' +
+      '<div class="meta"><span>📧 ' + esc(u.email) + '</span>' +
+      '<span>📞 ' + esc(u.phone) + '</span>' +
+      '<span>💰 ' + Number(u.amount || 0).toLocaleString('vi-VN') + 'đ</span>' +
+      '<span>🕐 ' + esc(fmtTime(when)) + '</span></div>';
+    if (showActions) {
+      html += '<div class="btnrow">' +
+        '<button class="btn green small" type="button" data-action="approve" data-email="' + esc(u.email) + '">✅ Duyệt — Mở 50 skill</button>' +
+        '<button class="btn red small" type="button" data-action="reject" data-email="' + esc(u.email) + '">❌ Từ chối</button>' +
+        '</div>';
+    }
+    return html + '</div>';
+  }
+
+  function render(data) {
+    var pending = data.pending || [], approved = data.approved || [], rejected = data.rejected || [];
+    document.getElementById('pendingCount').textContent = pending.length;
+    document.getElementById('approvedCount').textContent = approved.length;
+    document.getElementById('rejectedCount').textContent = rejected.length;
+    document.getElementById('pendingList').innerHTML = pending.length
+      ? pending.map(function (u) { return personHtml(u, true); }).join('')
+      : '<p class="empty">Hiện không có khách nào đang chờ duyệt.</p>';
+    document.getElementById('approvedList').innerHTML = approved.length
+      ? approved.map(function (u) { return personHtml(u, false); }).join('')
+      : '<p class="empty">Chưa có khách nào được duyệt.</p>';
+    document.getElementById('rejectedList').innerHTML = rejected.length
+      ? rejected.map(function (u) { return personHtml(u, false); }).join('')
+      : '<p class="empty">Chưa có ai bị từ chối.</p>';
+    updatedAt.textContent = 'Cập nhật lần cuối: ' + new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) + ' · Tự tải lại mỗi 20 giây.';
+  }
+
+  async function load() {
+    if (!code) return;
+    hide(listMsg);
+    try {
+      var res = await fetch('/api/admin?action=list', { headers: { 'X-Admin-Code': code } });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        show(listMsg, data.error || 'Không tải được danh sách (lỗi ' + res.status + ').');
+        if (res.status === 401) { lock(); show(gateMsg, data.error || 'Mã quản trị sai.'); }
+        return;
+      }
+      render(data);
+    } catch (e) {
+      show(listMsg, 'Không kết nối được máy chủ. Hồng kiểm tra lại mạng rồi bấm “Tải lại danh sách”.');
+    }
+  }
+
+  async function decide(action, email, btn) {
+    hide(doneMsg); hide(listMsg);
+    btn.disabled = true;
+    try {
+      var res = await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Code': code },
+        body: JSON.stringify({ action: action, email: email, code: code }),
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) { show(listMsg, data.error || 'Không duyệt được (lỗi ' + res.status + ').'); return; }
+      show(doneMsg, action === 'approve'
+        ? '✅ Đã duyệt cho ' + email + ' — 50 skill đã mở cho khách này.'
+        : '❌ Đã từ chối ' + email + '.');
+      await load();
+    } catch (e) {
+      show(listMsg, 'Không kết nối được máy chủ. Hồng thử lại.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function unlock() {
+    gateCard.style.display = 'none';
+    adminMain.style.display = 'block';
+    sessionStorage.setItem('san50-admin-code', code);
+    load();
+    if (timer) clearInterval(timer);
+    timer = setInterval(load, 20000);
+  }
+  function lock() {
+    code = '';
+    sessionStorage.removeItem('san50-admin-code');
+    if (timer) { clearInterval(timer); timer = null; }
+    adminMain.style.display = 'none';
+    gateCard.style.display = 'block';
+    codeInput.value = '';
+  }
+
+  document.getElementById('openBtn').addEventListener('click', async function () {
+    code = codeInput.value.trim();
+    hide(gateMsg);
+    if (!code) { show(gateMsg, 'Hồng nhập mã quản trị đã đặt trong ADMIN_CODE trên Vercel.'); return; }
+    this.disabled = true;
+    try {
+      var res = await fetch('/api/admin?action=list', { headers: { 'X-Admin-Code': code } });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) { show(gateMsg, data.error || 'Không mở được trang quản trị (lỗi ' + res.status + ').'); return; }
+      unlock();
+      render(data);
+    } catch (e) {
+      show(gateMsg, 'Không kết nối được máy chủ. Hồng kiểm tra lại mạng rồi thử lại.');
+    } finally {
+      this.disabled = false;
+    }
+  });
+  codeInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('openBtn').click();
+  });
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  document.getElementById('lockBtn').addEventListener('click', lock);
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-action]');
+    if (btn) decide(btn.getAttribute('data-action'), btn.getAttribute('data-email'), btn);
+  });
+
+  if (code) { codeInput.value = code; document.getElementById('openBtn').click(); }
+})();
+</script>
+</body>
+</html>

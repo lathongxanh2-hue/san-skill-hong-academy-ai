@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sàn Skill HỒNG ACADEMY AI — Trọn bộ 50 Skill · Mời cà phê tùy tâm</title>
+<meta name="description" content="Sàn Skill HỒNG ACADEMY AI: 50 skill AI cài một lần, dùng mãi. Đăng ký Gmail, mời cà phê tùy tâm, Hồng duyệt 1 chạm qua Telegram là mở cả 50 skill.">
+<style>
+:root{--wine:#7a1e2c;--wine2:#9b2a3a;--gold:#c9a227;--gold2:#e8c766;--cream:#fdf6ec;--cream2:#f7ead2;--ink:#3a2320;--muted:#7a5c55;--coral:#e8533f;--line:#ecd9b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:var(--wine)}
+.topbar{background:var(--wine);color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;position:sticky;top:0;z-index:50}
+.topbar span{color:var(--gold2)}
+.topbar button{margin-left:12px;background:var(--gold);color:var(--wine);border:0;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:36px 16px 10px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,46px);color:var(--wine);line-height:1.15}
+.hero h1 em{color:#b8860b;font-style:normal}
+.hero p{max-width:640px;margin:12px auto;color:var(--muted);font-size:17px}
+.hero p b{color:var(--ink)}
+.statusbar{max-width:680px;margin:18px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;display:none}
+.statusbar.show{display:block}
+.statusbar .st{font-weight:800;color:var(--wine)}
+.statusbar .st.ok{color:#1a7a3a}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.wine{background:var(--wine)}
+.btn.gold{background:var(--gold);color:var(--wine)}
+.btn.ghost{background:#fff;color:var(--wine);border:2px solid var(--wine)}
+.btn.block{width:100%;text-align:center}
+.btn:disabled{opacity:.6;cursor:wait}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:22px auto;max-width:680px}
+.card h2{font-family:Georgia,serif;color:var(--wine);margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px}
+.card label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+.card input{width:100%;padding:11px 12px;border:1px solid #d8c49a;border-radius:10px;font-size:16px}
+.card input:focus{outline:2px solid var(--gold)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat h3{color:var(--wine);margin-bottom:6px}
+.feat p{color:var(--muted);font-size:14.5px}
+.hall{margin:34px 0 8px}
+.hall h2{font-family:Georgia,serif;color:var(--wine);font-size:26px}
+.hall p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.skill img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eee}
+.skill .body{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.skill .num{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.skill h3{font-size:16.5px;line-height:1.3}
+.skill .desc{font-size:13.5px;color:var(--muted);flex:1}
+.skill .price{font-size:13px;color:var(--muted)}
+.skill .price b{color:var(--wine);font-size:15px}
+.skill .buy{width:100%;padding:10px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800;cursor:pointer}
+.skill.locked img{filter:saturate(.85)}
+.skill .locktag{background:#f3e7cf;color:#8a6d1a;border-radius:8px;padding:6px 8px;font-size:13px;text-align:center}
+.skill .opentag{background:#e2f3e5;color:#1a7a3a;border-radius:8px;padding:6px 8px;font-size:13px;text-align:center;font-weight:700}
+.install{background:#fdf9ef;border:1px dashed var(--gold);border-radius:10px;padding:10px;font-size:13.5px;display:none}
+.skill.open .install{display:block}
+.install code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;word-break:break-all;font-size:12.5px}
+.install .full{color:var(--muted);font-size:13px}
+.install a{display:inline-block;margin:4px 6px 0 0;color:var(--wine);font-weight:700}
+.copybtn{background:var(--wine);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.pricebox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.pricebox.hot{border:2px solid var(--wine);background:#fff8ec}
+.pricebox h3{color:var(--wine)}
+.pricebox .big{font-size:30px;font-weight:900;color:var(--wine)}
+.pricebox .big small{font-size:15px;color:var(--muted);text-decoration:line-through;font-weight:400}
+.pricebox ul{text-align:left;margin:12px 0; padding-left:20px;color:var(--muted);font-size:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+.faq summary{font-weight:800;cursor:pointer;color:var(--wine)}
+.faq p{margin-top:8px;color:var(--muted);font-size:14.5px}
+.cta{text-align:center;padding:30px 16px 40px}
+.cta h2{font-family:Georgia,serif;color:var(--wine);font-size:28px;margin-bottom:8px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(40,10,15,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:24px 12px;overflow:auto}
+.overlay.show{display:flex}
+.modal{background:var(--cream);border-radius:18px;max-width:520px;width:100%;padding:22px;position:relative}
+.modal .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
+.modal h2{font-family:Georgia,serif;color:var(--wine);text-align:center}
+.modal p{text-align:center;color:var(--muted);font-size:14.5px}
+.modal img.qr{width:100%;border-radius:12px;margin:12px 0;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chip{border:1.5px solid var(--wine);background:#fff;color:var(--wine);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--wine);color:#fff}
+.modal input[type=number],.modal input[type=text]{width:100%;padding:11px;border:1px solid #d8c49a;border-radius:10px;font-size:16px;margin-top:6px}
+.transfer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
+.transfer code{word-break:break-all}
+.zalobtns{display:grid;gap:10px;margin-top:12px}
+@media(max-width:560px){.topbar button{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">☕ HÔM NAY TÙY TÂM — Trọn bộ 50 Skill <span>$250</span> — mời cà phê tùy tâm <button onclick="openCoffee()">Mời cà phê</button></div>
+<div class="wrap">
+  <section class="hero">
+    <div style="font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:800">✦ SÀN SKILL · 50 SẢN PHẨM · $5 / SKILL · TRỌN BỘ 50 SKILL $250 · HÔM NAY MỜI CÀ PHÊ TÙY TÂM</div>
+    <h1>Skill AI cài một lần,<br><em>dùng mãi.</em></h1>
+    <p>Mỗi Skill là một gói soạn sẵn từ <b>HỒNG ACADEMY AI</b>: chép một câu lệnh, dán vào Claude hoặc Codex, AI tự cài. <b>Không cần biết code.</b></p>
+    <div class="statusbar" id="statusbar"></div>
+    <div id="downloadZone" style="margin-top:14px;display:none">
+      <a class="btn gold" href="/50-skill-hong-academy-ai.zip" download>⬇ Tải trọn bộ 50 skill (.zip) — đã mở</a>
+    </div>
+  </section>
+
+  <section class="card" id="registerCard">
+    <h2>Đăng ký để vào sàn</h2>
+    <p>Hệ thống sẽ tự tạo tài khoản bằng Gmail của bạn. Nhập đúng Gmail và số điện thoại — sau khi Hồng xác nhận mở khóa, hệ thống sẽ lưu vào tài khoản của bạn, lần sau vào lại đúng Gmail là thấy đủ 50 skill đã mở.</p>
+    <form id="regForm">
+      <label for="fName">Họ và tên</label>
+      <input id="fName" required autocomplete="name" placeholder="Ví dụ: Nguyễn Thị Lan">
+      <label for="fPhone">Số điện thoại</label>
+      <input id="fPhone" required inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0912345678">
+      <label for="fEmail">Gmail</label>
+      <input id="fEmail" type="email" required autocomplete="email" placeholder="Ví dụ: ban@gmail.com">
+      <div style="margin-top:14px"><button class="btn wine block" type="submit">Vào sàn →</button></div>
+    </form>
+    <p class="hint">Chưa đăng ký vẫn xem được 50 thẻ skill, nhưng chưa xem được nội dung cài đặt bên trong.</p>
+  </section>
+
+  <section class="feats">
+    <div class="feat"><h3>♛ Từ HỒNG ACADEMY AI</h3><p>Skill được tuyển từ kho quà HỒNG ACADEMY AI.</p></div>
+    <div class="feat"><h3>↗ Nhận hàng ngay</h3><p>Mời cà phê xong, Hồng bấm Duyệt 1 chạm trên Telegram là 50 skill tự mở ngay trên trang của bạn — thường chỉ trong vài phút.</p></div>
+    <div class="feat"><h3>▣ Dùng cho công việc</h3><p>Sản phẩm bạn làm ra thuộc về bạn — dùng cho ads và affiliate thoải mái.</p></div>
+  </section>
+
+  <main id="halls"></main>
+
+  <section>
+    <h2 style="font-family:Georgia,serif;color:var(--wine);font-size:26px;margin-top:30px">Giá gốc từng skill &amp; trọn bộ</h2>
+    <div class="prices">
+      <div class="pricebox"><p style="font-size:12px;letter-spacing:.12em;color:var(--muted)">GIÁ GỐC TỪNG SKILL</p><h3>1 Skill</h3><div class="big">$5 <small>135.000 đ</small></div><p style="color:var(--muted);font-size:14px">Giá trị thật của mỗi Skill</p><ul><li>Câu lệnh cài vào Claude hoặc Codex</li><li>Câu mẫu để thử ngay</li><li>Hôm nay không bán lẻ: mời cà phê là mở cả 50</li></ul><button class="btn block" onclick="openCoffee()">Mời cà phê · Mở cả 50 Skill</button></div>
+      <div class="pricebox"><p style="font-size:12px;letter-spacing:.12em;color:var(--muted)">GIÁ GỐC CẢ SÀN</p><h3>Trọn bộ 50 Skill</h3><div class="big">$250 <small>6.750.000 đ</small></div><p style="color:var(--muted);font-size:14px">Hôm nay không tính theo giá này</p><ul><li>Gồm skill ảnh, Thần số, Tử vi, Hook, Content, bài ảnh mạng xã hội, app và khóa học</li><li>Mở toàn bộ 50 sản phẩm trong tài khoản của bạn</li><li>Dùng cho công việc và ads thoải mái</li></ul><button class="btn block" onclick="openCoffee()">Mời cà phê · Mở cả 50 Skill</button></div>
+      <div class="pricebox hot"><p style="font-size:12px;letter-spacing:.12em;color:var(--muted)">HÔM NAY · TÙY TÂM</p><h3>☕ Mời cà phê</h3><div class="big">Tùy tâm <small>$250</small></div><p style="color:var(--muted);font-size:14px">Bạn tự chọn số tiền</p><ul><li>Quét mã QR, ngân hàng tự điền đúng số tiền bạn chọn</li><li>Hồng bấm Duyệt trên Telegram là 50 skill tự mở</li><li>Đã có mật khẩu thì nhập thẳng, không cần mời</li></ul><button class="btn wine block" onclick="openCoffee()">Mời cà phê ngay</button></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-family:Georgia,serif;color:var(--wine);font-size:26px;margin:26px 0 10px">Câu hỏi thường gặp</h2>
+    <details><summary>Tôi không biết gì về code, dùng được không?</summary><p>Được. Bạn chỉ cần sao chép câu lệnh, dán vào AI và làm theo từng bước ngắn.</p></details>
+    <details><summary>Mời cà phê xong tôi được những gì?</summary><p>Bạn có tài khoản (Gmail) để xem câu lệnh cài vào Claude hoặc Codex, câu mẫu để thử ngay, cùng các đường dẫn app và khóa học. Cả 50 skill tự mở sau khi Hồng bấm Duyệt trên Telegram.</p></details>
+    <details><summary>Giá gốc $250 mà sao hôm nay chỉ mời cà phê?</summary><p>Mỗi skill có giá gốc $5, cả sàn 50 skill là $250. Hôm nay Hồng mở cả sàn cho bạn, bạn mời một ly cà phê với số tiền tùy tâm để ủng hộ công sức soạn skill.</p></details>
+    <details><summary>Mời cà phê xong bao lâu thì mở skill?</summary><p>Bạn quét mã QR chuyển khoản rồi bấm “Tôi đã mời cà phê”. Hồng nhận được tin trên Telegram, bấm Duyệt là 50 skill tự mở ngay trên trang của bạn, thường trong vài phút.</p></details>
+    <details><summary>Chuyển rồi mà chưa thấy mở, hoặc gặp lỗi thì sao?</summary><p>Bạn nhắn Zalo <b>0396989814</b> kèm ảnh giao dịch, Hồng kiểm tra và hỗ trợ ngay. Nhóm Zalo cộng đồng: <a href="https://zalo.me/g/kqgtot529" target="_blank" rel="noopener">zalo.me/g/kqgtot529</a>.</p></details>
+  </section>
+
+  <section class="cta">
+    <h2>Trọn bộ 50 Skill · hôm nay mời cà phê tùy tâm</h2>
+    <p style="color:var(--muted)">$5 một Skill · 50 Skill giá gốc $250 · Hôm nay bạn tự chọn số tiền mời cà phê.</p>
+    <div style="margin-top:16px"><button class="btn" onclick="openCoffee()">☕ Mời cà phê · Nhận 50 skill</button></div>
+  </section>
+</div>
+
+<footer>
+  © 2026 Sàn Skill HỒNG ACADEMY AI · Zalo 0396989814 · Nhóm Zalo: <a href="https://zalo.me/g/kqgtot529" target="_blank" rel="noopener">zalo.me/g/kqgtot529</a><br>
+  Thanh toán: ACB — LE THI HONG — 38408687 · VietQR napas 247
+</footer>
+
+<div class="overlay" id="coffeeOverlay">
+  <div class="modal">
+    <button class="x" onclick="closeCoffee()" aria-label="Đóng">×</button>
+    <div id="payMain">
+      <h2>☕ Mời cà phê — Mở cả 50 Skill</h2>
+      <p>Quét mã QR bằng app ngân hàng. Nội dung chuyển khoản đã ghi sẵn, bạn chỉ cần chọn số tiền.</p>
+      <img class="qr" src="/qr-thanh-toan.jpg" alt="Mã QR thanh toán ACB LE THI HONG 38408687 — HỒNG ACADEMY AI">
+      <p style="font-weight:800;color:var(--wine)">LE THI HONG — 38408687 — ACB · VietQR napas 247</p>
+      <div class="chips" id="amountChips"></div>
+      <label style="font-weight:700;font-size:14px">Số tiền khác (đ)</label>
+      <input type="number" id="customAmount" min="1000" step="1000" placeholder="Nhập số tiền tùy tâm, tối thiểu 1.000đ">
+      <div class="transfer">Nội dung chuyển khoản:<br><code id="transferText">Moi ca phe 50 Skill - Hong Academy AI</code><br><button class="copybtn" style="margin-top:8px" onclick="copyText('Moi ca phe 50 Skill - Hong Academy AI',this)">Sao chép nội dung</button>
+      <span id="chosenAmount" style="display:block;margin-top:8px;font-weight:800;color:var(--wine)">Số tiền bạn chọn: 50.000đ</span></div>
+      <button class="btn wine block" id="paidBtn" onclick="markPaid()">Tôi đã mời cà phê ✓</button>
+      <p class="hint">Chuyển khoản xong mới bấm nút này nhé. Hệ thống sẽ báo cho Hồng trên Telegram để Hồng bấm Duyệt.</p>
+    </div>
+    <div id="payDone" style="display:none;text-align:center">
+      <div style="font-size:44px">✅</div>
+      <h2>Cảm ơn bạn đã mời cà phê!</h2>
+      <p id="waitText">Đang chờ Hồng xác nhận qua Telegram, thường chỉ vài phút. Bạn cứ ở lại trang này — skill sẽ tự mở khi Hồng bấm Duyệt.</p>
+      <div class="zalobtns">
+        <a class="btn block" style="background:#0068ff" href="https://zalo.me/0396989814" target="_blank" rel="noopener">Gửi bill qua Zalo · 0396989814</a>
+        <a class="btn ghost block" href="https://zalo.me/g/kqgtot529" target="_blank" rel="noopener">Vào nhóm Zalo HỒNG ACADEMY AI</a>
+        <button class="btn block" onclick="closeCoffee()">Xem tiếp 50 Skill</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/skills.js"></script>
+<script>
+var AMOUNTS=[20000,50000,100000,135000,250000];
+var chosen=50000;
+var account=null, myStatus='none', pollTimer=null;
+try{ account=JSON.parse(localStorage.getItem('san50-account')||'null'); }catch(e){}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmt(n){return Number(n).toLocaleString('vi-VN')+'đ';}
+function renderHalls(){
+  var el=document.getElementById('halls'); var out='';
+  var halls={};
+  window.SKILLS.forEach(function(s){ (halls[s.hall]=halls[s.hall]||[]).push(s); });
+  Object.keys(halls).forEach(function(h){
+    out+='<section class="hall"><h2>'+esc(h)+'</h2><div class="grid">';
+    halls[h].forEach(function(s){
+      var open=myStatus==='approved';
+      out+='<article class="skill '+(open?'open':'locked')+'" id="skill-'+s.n+'">'
+        +'<img src="/covers/'+esc(s.cover)+'" alt="'+esc(s.title)+'" loading="lazy">'
+        +'<div class="body"><span class="num">SKILL '+String(s.n).padStart(2,'0')+'</span>'
+        +'<h3>'+esc(s.title)+'</h3><p class="desc">'+esc(s.short)+'</p>'
+        +'<p class="price"><b>$5</b> · 135.000đ · ☕ Tùy tâm</p>'
+        +(open?'<div class="opentag">✅ Đã mở — dùng ngay bên dưới</div>':'<div class="locktag">🔒 Chưa mở — mời cà phê để mở cả 50 skill</div>')
+        +'<div class="install"><b>Cài đặt:</b><code>'+esc('Chép thư mục '+s.folder+' vào ~/.claude/skills/'+s.slug+'/ rồi mở Claude/Codex và gọi skill: '+s.slug)+'</code>'
+        +'<button class="copybtn" onclick="copyText(this.previousElementSibling.textContent,this)">Sao chép lệnh cài</button>'
+        +'<p class="full">'+esc(s.full)+'</p>'
+        +(s.links||[]).map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">↗ '+esc(l.label)+'</a>';}).join('')
+        +'</div>'
+        +'<button class="buy" onclick="openCoffee()">'+(open?'✓ Đã mở':'Mời cà phê · Mở cả 50 Skill')+'</button>'
+        +'</div></article>';
+    });
+    out+='</div></section>';
+  });
+  el.innerHTML=out;
+}
+function renderStatus(){
+  var bar=document.getElementById('statusbar');
+  if(!account){ bar.className='statusbar'; bar.innerHTML=''; return; }
+  bar.className='statusbar show';
+  var dl=document.getElementById('downloadZone');
+  if(myStatus==='approved'){
+    bar.innerHTML='<span class="st ok">✅ Đã mở trọn bộ 50 Skill!</span><br>Chào '+esc(account.name)+' ('+esc(account.email)+') — bạn đã mở cả 50 skill. Tải file cài đặt bên dưới hoặc sao chép lệnh cài ở từng thẻ.';
+    dl.style.display='block';
+  } else if(myStatus==='pending'){
+    bar.innerHTML='<span class="st">⏳ Đang chờ Hồng xác nhận qua Telegram…</span><br>'+esc(account.name)+' ('+esc(account.email)+') — Hồng sẽ bấm Duyệt trong vài phút, trang sẽ tự mở khi được duyệt. Bạn có thể gửi bill qua Zalo <b>0396989814</b> để Hồng kiểm tra nhanh hơn.';
+    dl.style.display='none';
+  } else if(myStatus==='rejected'){
+    bar.innerHTML='<span class="st">❌ Yêu cầu chưa được duyệt.</span><br>Bạn nhắn Zalo <b>0396989814</b> kèm ảnh giao dịch để Hồng kiểm tra lại nhé.';
+    dl.style.display='none';
+  } else {
+    bar.innerHTML='<span class="st">👋 Chào '+esc(account.name)+'!</span><br>Tài khoản '+esc(account.email)+' chưa mở 50 skill. Bấm “Mời cà phê” ở đầu trang để mở cả sàn.';
+    dl.style.display='none';
+  }
+}
+function fillReg(){ if(account){ document.getElementById('fName').value=account.name||''; document.getElementById('fPhone').value=account.phone||''; document.getElementById('fEmail').value=account.email||''; } }
+document.getElementById('regForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var a={name:document.getElementById('fName').value.trim(),phone:document.getElementById('fPhone').value.trim(),email:document.getElementById('fEmail').value.trim().toLowerCase()};
+  if(!a.name||!a.phone||!/.+@.+\..+/.test(a.email)){ alert('Hồng ơi, nhập đủ họ tên, số điện thoại và Gmail đúng định dạng nhé.'); return; }
+  account=a; localStorage.setItem('san50-account',JSON.stringify(a));
+  myStatus='none'; renderStatus(); checkStatus();
+  document.getElementById('registerCard').scrollIntoView({behavior:'smooth'});
+  alert('Đăng ký xong! Giờ bạn bấm “Mời cà phê” để mở cả 50 skill nhé.');
+});
+function buildChips(){
+  var c=document.getElementById('amountChips'); c.innerHTML='';
+  AMOUNTS.forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'+(a===chosen?' on':''); b.textContent=fmt(a);
+    b.onclick=function(){ chosen=a; document.getElementById('customAmount').value=''; buildChips(); updateChosen(); };
+    c.appendChild(b);
+  });
+}
+function updateChosen(){ document.getElementById('chosenAmount').textContent='Số tiền bạn chọn: '+fmt(chosen); }
+document.getElementById('customAmount').addEventListener('input',function(e){
+  var v=parseInt(e.target.value,10); if(v>0){ chosen=v; buildChips(); updateChosen(); }
+});
+function openCoffee(){
+  if(!account){ document.getElementById('registerCard').scrollIntoView({behavior:'smooth'}); alert('Bạn đăng ký Họ tên + Số điện thoại + Gmail trước nhé, rồi mới mời cà phê được.'); return; }
+  document.getElementById('payMain').style.display='block';
+  document.getElementById('payDone').style.display='none';
+  document.getElementById('coffeeOverlay').classList.add('show');
+}
+function closeCoffee(){ document.getElementById('coffeeOverlay').classList.remove('show'); }
+document.getElementById('coffeeOverlay').addEventListener('click',function(e){ if(e.target===this) closeCoffee(); });
+function copyText(t,btn){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ if(btn){var o=btn.textContent;btn.textContent='Đã sao chép ✓';setTimeout(function(){btn.textContent=o;},1500);} }).catch(function(){ alert('Sao chép tay nhé: '+t); }); }
+async function markPaid(){
+  var btn=document.getElementById('paidBtn'); btn.disabled=true; btn.textContent='Đang gửi tin cho Hồng…';
+  try{
+    var r=await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:account.name,phone:account.phone,email:account.email,amount:chosen})});
+    var j=await r.json().catch(function(){return {};});
+    if(!r.ok){ throw new Error(j.error||('Lỗi hệ thống ('+r.status+')')); }
+    myStatus=j.status||'pending';
+    document.getElementById('payMain').style.display='none';
+    document.getElementById('payDone').style.display='block';
+    renderStatus(); renderHalls(); startPolling();
+  }catch(err){
+    alert('Chưa gửi được tin cho Hồng ('+err.message+'). Bạn cứ gửi bill qua Zalo 0396989814 cho Hồng nhé, Hồng sẽ mở tay cho bạn.');
+    document.getElementById('payMain').style.display='none';
+    document.getElementById('payDone').style.display='block';
+  }finally{ btn.disabled=false; btn.textContent='Tôi đã mời cà phê ✓'; }
+}
+async function checkStatus(){
+  if(!account) return;
+  try{
+    var r=await fetch('/api/status?email='+encodeURIComponent(account.email));
+    var j=await r.json();
+    if(j.status && j.status!==myStatus){ myStatus=j.status; renderStatus(); renderHalls(); }
+    if(myStatus==='approved' && pollTimer){ clearInterval(pollTimer); pollTimer=null; }
+  }catch(e){ /* giu nguyen trang thai, thu lai o lan poll sau */ }
+}
+function startPolling(){ if(pollTimer) return; pollTimer=setInterval(checkStatus,15000); }
+buildChips(); updateChosen(); fillReg(); renderHalls(); renderStatus();
+if(account){ checkStatus(); }
+</script>
+</body>
+</html>
